@@ -1,25 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import Dashboard from "./components/Dashboard";  // 👈 Import Dashboard
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="flex">
+      <Sidebar />   {/* Sidebar on left */}
+      <div className="flex-1 flex flex-col bg-gray-100">
+        <Navbar />   {/* Navbar at top */}
+        <Dashboard /> {/* 👈 This will render directly */}
+      </div>
     </div>
   );
 }
 
-export default App;
